@@ -1,6 +1,5 @@
 package com.floodrepo.backend.importer.tria;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -69,21 +68,30 @@ public class TriaParser {
         return line.substring(nameStart,nameEnd);
     }
 
-    static List<String> authors(String line) {
-        List<String> authorsList = new ArrayList<>();
+    static String authorsRaw(String line) {
         int by = line.indexOf("** by ");
         if (by == -1) {
-            return authorsList;
+            return null;
         }
         int authorsStart = by + 6;
         int authorsEnd = line.indexOf(" [", authorsStart);
-        String currentAuthors = line.substring(authorsStart,authorsEnd);
+        return line.substring(authorsStart,authorsEnd);
+    }
 
+    static List<String> authors(String line) {
+        List<String> authorsList = new ArrayList<>();
+        String currentAuthors = authorsRaw(line);
+        if (currentAuthors == null) {
+            return authorsList;
+        }
         currentAuthors = currentAuthors.replace(" & ",", ");
         currentAuthors = currentAuthors.replace(" and ",", ");
         String[] authors = currentAuthors.split(",");
+
         for (int i = 0; i < authors.length; i++) {
             if (authors[i].isBlank()) {
+                continue;
+            } else if (authors[i].endsWith(" more")) {
                 continue;
             }
             String author = authors[i].strip();
@@ -94,9 +102,10 @@ public class TriaParser {
     }
 
     static String id(String line) {
-        int idStart = line.indexOf("[") + 1;
+        int nameEnd = line.indexOf("** ");
+        int idStart = line.indexOf("[",nameEnd) + 1;
         int idEnd = line.indexOf("]");
-        if (line.substring(idStart,idEnd).contains("https://www.youtube.com/")) {
+        if (line.substring(idStart,idEnd).contains("https://www")) {
             return null;
         } else {
             return line.substring(idStart,idEnd);
@@ -105,7 +114,7 @@ public class TriaParser {
 
     static String youtube(String line) {
         int ytStart = line.indexOf("](") + 2;
-        int ytEnd = line.indexOf(")]");
+        int ytEnd = line.indexOf(")",ytStart);
         String ytURL = line.substring(ytStart,ytEnd);
         if (ytURL.isBlank()) {
             return null;
