@@ -10,7 +10,7 @@ import java.util.List;
  * potentially missing fields, ID would return null and author would also return null, as well as YT video
  */
 
-public record TriaEntry(int rank, TriaDifficulty difficulty, BigDecimal rating, String name,
+public record TriaEntry(int rank, TriaDifficulty difficulty, Double rating, String name,
                     List<String> authors, String id, String videoUrl, boolean broken) {
 
 }
