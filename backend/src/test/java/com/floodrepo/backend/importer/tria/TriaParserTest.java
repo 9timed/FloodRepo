@@ -58,12 +58,17 @@ class TriaParserTest {
     }
 
     @Test
+    void authorsRawTest() throws IOException {
+        assertEquals("box_3948, tabk123, fransis119, Milkchoco0621, Zap_lve & 40+ more",TriaParser.authorsRaw("8. `7.38` **Rooms III** by box_3948, tabk123, fransis119, Milkchoco0621, Zap_lve & 40+ more [jvrpx] [[https://www.youtube.com/watch?v=GmD6nNxg2Vs](https://www.youtube.com/watch?v=GmD6nNxg2Vs)]"));
+    }
+
+    @Test
     void authorsTest() throws IOException {
         List<String> authorsList = new ArrayList<>();
         authorsList.add("aubreylinaa");
         assertEquals(authorsList, TriaParser.authors("12. `7.31` **ULTRADESPAIR (Legacy)** by aubreylinaa [iymqc] [[https://www.youtube.com/watch?v=gTQYTIUEV-k](https://www.youtube.com/watch?v=gTQYTIUEV-k)]"));
         List<String> secondAuthorsList = new ArrayList<>();
-        secondAuthorsList.add("box_3948"); secondAuthorsList.add("tabk123"); secondAuthorsList.add("fransis119"); secondAuthorsList.add("Milkchoco0621"); secondAuthorsList.add("Zap_lve"); secondAuthorsList.add("40+ more");
+        secondAuthorsList.add("box_3948"); secondAuthorsList.add("tabk123"); secondAuthorsList.add("fransis119"); secondAuthorsList.add("Milkchoco0621"); secondAuthorsList.add("Zap_lve");
         assertEquals(secondAuthorsList, TriaParser.authors("8. `7.38` **Rooms III** by box_3948, tabk123, fransis119, Milkchoco0621, Zap_lve & 40+ more [jvrpx] [[https://www.youtube.com/watch?v=GmD6nNxg2Vs](https://www.youtube.com/watch?v=GmD6nNxg2Vs)]"));
         List<String> thirdAuthorsList = new ArrayList<>();
         thirdAuthorsList.add("Syfline"); thirdAuthorsList.add("Rohanmishrr"); thirdAuthorsList.add("Aaronplays");
@@ -73,7 +78,7 @@ class TriaParserTest {
     @Test
     void idTest() throws IOException {
         assertEquals("iymqc",TriaParser.id("12. `7.31` **ULTRADESPAIR (Legacy)** by aubreylinaa [iymqc] [[https://www.youtube.com/watch?v=gTQYTIUEV-k](https://www.youtube.com/watch?v=gTQYTIUEV-k)]"));
-        assertEquals(null, TriaParser.id("`7.09` **The Hill's Facility** by ppooh123 [[https://www.youtube.com/watch?v=FdFcibf2JFg](https://www.youtube.com/watch?v=FdFcibf2JFg)]"));
+        assertEquals(null, TriaParser.id("22. `7.09` **The Hill's Facility** by ppooh123 [[https://www.youtube.com/watch?v=FdFcibf2JFg](https://www.youtube.com/watch?v=FdFcibf2JFg)]"));
     }
 
     @Test

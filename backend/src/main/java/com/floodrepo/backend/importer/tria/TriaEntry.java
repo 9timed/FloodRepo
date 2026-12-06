@@ -1,6 +1,5 @@
 package com.floodrepo.backend.importer.tria;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -11,7 +10,7 @@ import java.util.List;
  */
 
 public record TriaEntry(int rank, TriaDifficulty difficulty, Double rating, String name,
-                    List<String> authors, String id, String videoUrl, boolean broken) {
+                    List<String> authors, String authorsRaw, String id, String videoUrl, boolean broken) {
 
 }
 
