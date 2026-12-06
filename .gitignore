@@ -1,4 +1,4 @@
-# Secrets: only .env.example is committed
+# Secrets
 .env
 .env.*
 !.env.example
