@@ -34,4 +34,9 @@ class TriaParserTest {
         List<String> parsedText = TriaParser.parse(text);
         assertEquals(197, parsedText.size());
     }
+
+    @Test
+    void headingTest() throws IOException {
+        assertEquals("Eternal", TriaParser.headingText("> **Eternal**"));
+    }
 }
