@@ -17,7 +17,7 @@ public class MapInfo {
 
     public MapInfo() {
         var perGameMapInfo = new HashMap<Class<? extends GameType>, PerGameMapInfo<? extends GameType>>();
-        perGameMapInfo.put(GameType.Tria.class, new PerGameMapInfo<>(MapDifficulty.Tria.EASY, List.of()));
+        perGameMapInfo.put(GameType.Tria.class, new PerGameMapInfo<>(MapDifficulty.Tria.EASY, List.of())); // example of putting a map under map info specifying it is tria
 
     }
 

@@ -1,18 +1,51 @@
 package com.floodrepo.backend.importer.generic;
 
-import org.hibernate.type.MapType;
-
-import java.util.Map;
-
 public interface MapDifficulty<T extends GameType> {
 
+    String getName();
+
     enum Tria implements MapDifficulty<GameType.Tria> {
-        EASY,
-        NORMAL,
-        HARD,
-        INSANE,
-        EXTREME,
-        DIVINE,
-        ETERNAL;
+        EASY("Easy"),
+        NORMAL("Normal"),
+        HARD("Hard"),
+        INSANE("Insane"),
+        EXTREME("Extreme"),
+        DIVINE("Divine"),
+        ETERNAL("Eternal");
+
+        private final String label;
+
+        Tria(String label) {
+            this.label = label;
+        }
+
+        public String getName() {
+            return label;
+        }
+
+    }
+
+    enum FE2 implements MapDifficulty<GameType.FE2> {
+        EASY("Easy"),
+        NORMAL("Normal"),
+        HARD("Hard"),
+        INSANE("Insane"),
+        CRAZY("Crazy"),
+        CRAZY_PLUS("Crazy+"),
+        EXTREME("Extreme"),
+        LEGENDARY("Legendary"),
+        ETHEREAL("Ethereal"),
+        INFINITE("Infinite"),
+        LIMIT("Limit");
+
+        private final String label;
+
+        FE2(String label) {
+            this.label = label;
+        }
+
+        public String getName() {
+            return label;
+        }
     }
 }
