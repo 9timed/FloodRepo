@@ -79,6 +79,7 @@ class TriaParserTest {
     void idTest() throws IOException {
         assertEquals("iymqc",TriaParser.id("12. `7.31` **ULTRADESPAIR (Legacy)** by aubreylinaa [iymqc] [[https://www.youtube.com/watch?v=gTQYTIUEV-k](https://www.youtube.com/watch?v=gTQYTIUEV-k)]"));
         assertEquals(null, TriaParser.id("22. `7.09` **The Hill's Facility** by ppooh123 [[https://www.youtube.com/watch?v=FdFcibf2JFg](https://www.youtube.com/watch?v=FdFcibf2JFg)]"));
+        assertEquals("qjxza",TriaParser.id("107. `6.403` **The Gateway [LEGACY]** by aqua2power [qjxza] [[https://www.youtube.com/watch?v=XLXTJgtQGFM](https://www.youtube.com/watch?v=XLXTJgtQGFM)]"));
     }
 
     @Test

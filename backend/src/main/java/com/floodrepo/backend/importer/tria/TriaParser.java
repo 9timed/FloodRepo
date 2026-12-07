@@ -104,8 +104,8 @@ public class TriaParser {
     static String id(String line) {
         int nameEnd = line.indexOf("** ");
         int idStart = line.indexOf("[",nameEnd) + 1;
-        int idEnd = line.indexOf("]");
-        if (line.substring(idStart,idEnd).contains("https://www")) {
+        int idEnd = line.indexOf("]", idStart);
+        if (line.charAt(idStart) == '[') {
             return null;
         } else {
             return line.substring(idStart,idEnd);
